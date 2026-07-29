@@ -4,8 +4,7 @@ import type { Request, Response } from 'express';
 import { AuthService } from './auth.service';
 import { LoginDto } from './dto/login.dto';
 import { Public } from './decorators/public.decorator';
-
-const REFRESH_COOKIE = 'refresh_token';
+import { REFRESH_COOKIE_NAME, setRefreshCookie } from '../common/utils/refresh-cookie';
 
 @Controller('auth')
 export class AuthController {
@@ -20,7 +19,7 @@ export class AuthController {
   async login(@Body() dto: LoginDto, @Res({ passthrough: true }) res: Response) {
     const user = await this.authService.validateCredentials(dto.email, dto.password);
     const tokens = await this.authService.issueTokens(user);
-    this.setRefreshCookie(res, tokens.refreshToken);
+    setRefreshCookie(res, this.config, tokens.refreshToken);
 
     return {
       accessToken: tokens.accessToken,
@@ -32,13 +31,13 @@ export class AuthController {
   @Post('refresh')
   @HttpCode(HttpStatus.OK)
   async refresh(@Req() req: Request, @Res({ passthrough: true }) res: Response) {
-    const refreshToken = req.cookies?.[REFRESH_COOKIE];
+    const refreshToken = req.cookies?.[REFRESH_COOKIE_NAME];
     if (!refreshToken) {
       throw new UnauthorizedException('Aucun refresh token fourni');
     }
 
     const tokens = await this.authService.refresh(refreshToken);
-    this.setRefreshCookie(res, tokens.refreshToken);
+    setRefreshCookie(res, this.config, tokens.refreshToken);
 
     return { accessToken: tokens.accessToken };
   }
@@ -47,16 +46,6 @@ export class AuthController {
   @Post('logout')
   @HttpCode(HttpStatus.NO_CONTENT)
   logout(@Res({ passthrough: true }) res: Response) {
-    res.clearCookie(REFRESH_COOKIE, { path: '/api/auth' });
-  }
-
-  private setRefreshCookie(res: Response, token: string) {
-    res.cookie(REFRESH_COOKIE, token, {
-      httpOnly: true,
-      secure: this.config.get('NODE_ENV') === 'production',
-      sameSite: 'strict',
-      path: '/api/auth',
-      maxAge: 7 * 24 * 60 * 60 * 1000,
-    });
+    res.clearCookie(REFRESH_COOKIE_NAME, { path: '/api/auth' });
   }
 }

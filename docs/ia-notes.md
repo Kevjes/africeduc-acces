@@ -36,9 +36,17 @@ pas seulement relue :
   identifiant séquentiel", "la vérification doit être effectuée côté serveur").
 - **Correction d'erreurs réelles détectées en cours de route**, notamment : une
   incompatibilité de typage entre le payload JWT applicatif et le type `JwtPayload`
-  natif de `@nestjs/jwt` (résolue en renommant le type applicatif), et un bug de test
+  natif de `@nestjs/jwt` (résolue en renommant le type applicatif), un bug de test
   où un identifiant de badge factice ne respectait pas le format UUID attendu par la
-  regex de validation.
+  regex de validation, et un `TypeError` non catché dans la vérification WebAuthn
+  "discoverable" quand un payload malformé était envoyé (accès à
+  `response.response.userHandle` sans vérifier l'existence de `response.response`) —
+  corrigé et revérifié par requête `curl` avant/après (500 → 401 propre).
+- **Endpoints WebAuthn testés via `curl`** (génération d'options d'enregistrement,
+  d'authentification classique et "discoverable", cas d'erreur sur payload malformé)
+  pour valider le contrat API avant l'intégration frontend, la vérification complète
+  du geste biométrique nécessitant un authentificateur réel (Windows Hello/Touch ID)
+  non disponible dans l'environnement de développement sandboxé.
 
 ## Limites assumées
 
@@ -46,7 +54,6 @@ Le délai de remise étant particulièrement court, certains choix ont été fai
 consciemment pour rester dans le temps imparti sans sacrifier la qualité du socle
 obligatoire :
 
-- Le bonus WebAuthn/Passkey n'a pas été implémenté.
 - Les icônes de l'application PWA sont volontairement minimalistes (générées
   programmatiquement, pas de travail graphique).
 - Aucune blacklist de refresh tokens côté serveur (une compromission de refresh token

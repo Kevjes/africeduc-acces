@@ -10,7 +10,7 @@ dans le cadre du test technique Afric'Éduc.
 | Backend        | NestJS 11 (TypeScript), Prisma ORM                   |
 | Base de données| PostgreSQL 16                                        |
 | Frontend       | React 18 + Vite 6, PWA (`vite-plugin-pwa`)           |
-| Authentification| JWT (access + refresh), bcrypt                      |
+| Authentification| JWT (access + refresh), bcrypt, WebAuthn (`@simplewebauthn`) |
 | QR Code        | `qrcode` (génération, backend), `html5-qrcode` (scan, frontend) |
 | Tests          | Jest (unitaires) + Supertest (e2e)                   |
 
@@ -29,8 +29,9 @@ sécurité) se trouve dans [`docs/architecture.md`](./docs/architecture.md).
 - [x] Historique complet de chaque contrôle (y compris les échecs), consultable par
       l'ADMIN (vue globale) et par chaque utilisateur (sa propre activité)
 - [x] Application responsive, installable en PWA
-- [ ] Bonus WebAuthn/Passkey — non implémenté faute de temps (délai de remise très
-      court, voir note ci-dessous)
+- [x] Bonus WebAuthn/Passkey — connexion biométrique **sans email** (passkey
+      "discoverable"), en plus du mode email + mot de passe. Aucune donnée biométrique
+      brute stockée — voir [`docs/architecture.md`](./docs/architecture.md#bonus--authentification-biométrique-webauthn--passkey).
 
 ## Prérequis
 

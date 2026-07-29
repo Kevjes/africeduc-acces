@@ -120,6 +120,54 @@
   font-size: var(--text-base);
 }
 
+.login-divider {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  margin: var(--space-1) 0;
+  color: var(--ink-faint);
+  font-size: var(--text-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.login-divider::before,
+.login-divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--border);
+}
+
+.login-passkey-btn {
+  width: 100%;
+  padding-block: 0.75rem;
+  font-size: var(--text-base);
+}
+
+.login-alt-toggle {
+  align-self: center;
+  margin-top: var(--space-1);
+  background: none;
+  border: none;
+  color: var(--ink-muted);
+  font-size: var(--text-sm);
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  padding: var(--space-1);
+}
+
+.login-alt-toggle:hover {
+  color: var(--ink);
+}
+
+.login-password-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
 @media (max-width: 860px) {
   .login-page {
     grid-template-columns: 1fr;

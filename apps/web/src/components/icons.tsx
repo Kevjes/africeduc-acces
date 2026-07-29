@@ -99,3 +99,16 @@ export function IconCamera(props: IconProps) {
     </svg>
   );
 }
+
+export function IconFingerprint(props: IconProps) {
+  return (
+    <svg {...base} {...props}>
+      <path d="M12 4.5c-4.4 0-7.5 3-7.5 7v2.5" />
+      <path d="M19.5 14V11.5c0-1.1-.2-2.1-.6-3" />
+      <path d="M7.5 20c-.9-1.2-1.5-3.1-1.5-5.5V11.5a6 6 0 0 1 10.7-3.7" />
+      <path d="M9 20.5c-1-1.6-1.5-3.7-1.5-6V11.5a4.5 4.5 0 0 1 9 0V13" />
+      <path d="M12 9.5a2 2 0 0 1 2 2V15c0 2.5.6 4.3 1.5 5.5" />
+      <path d="M12 13v2.3c0 1.9.4 3.4 1 4.7" />
+    </svg>
+  );
+}

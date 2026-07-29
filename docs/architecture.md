@@ -127,3 +127,24 @@ sequenceDiagram
   tiers.
 - **Historique exhaustif** : chaque tentative de vérification est journalisée, y
   compris les échecs (badge inconnu, désactivé, expiré).
+
+## Bonus — Authentification biométrique (WebAuthn / Passkey)
+
+- **Connexion sans email** : les passkeys sont enregistrées comme *discoverable
+  credentials* (`residentKey: 'required'`). Au login, le navigateur affiche directement
+  à l'utilisateur les passkeys disponibles sur l'appareil pour ce site — aucun email
+  n'est saisi. Le serveur retrouve le compte via l'identifiant embarqué dans la
+  credential (`userHandle`, dérivé de l'UUID interne au moment de l'enregistrement),
+  jamais via une donnée saisie.
+- **Aucune donnée biométrique stockée** : seuls sont persistés l'identifiant public de
+  la credential, sa clé publique et un compteur anti-rejeu (table
+  `webauthn_credentials`). L'empreinte, le visage ou le code PIN ne quittent jamais
+  l'authentificateur de l'utilisateur.
+- **Challenge à usage unique** : pour le login "discoverable" (avant identification du
+  compte), le challenge est gardé en mémoire serveur avec expiration courte (60s) plutôt
+  qu'en base — il n'a de sens que le temps de l'échange, et cette approche reste simple
+  pour une API à instance unique. Pour l'enregistrement et le login classique (avec
+  email), le challenge est stocké sur la ligne `User` le temps de l'échange.
+- **Compatibilité conservée** : l'authentification classique email + mot de passe reste
+  disponible en repli (lien "Utiliser mon mot de passe à la place"), pour les
+  navigateurs ou terminaux sans capteur biométrique.

@@ -6,6 +6,7 @@ import { AuthModule } from './auth/auth.module';
 import { UsersModule } from './users/users.module';
 import { BadgesModule } from './badges/badges.module';
 import { AccessControlModule } from './access-control/access-control.module';
+import { WebauthnModule } from './webauthn/webauthn.module';
 import { JwtAuthGuard } from './auth/guards/jwt-auth.guard';
 
 @Module({
@@ -16,6 +17,7 @@ import { JwtAuthGuard } from './auth/guards/jwt-auth.guard';
     UsersModule,
     BadgesModule,
     AccessControlModule,
+    WebauthnModule,
   ],
   providers: [
     // JwtAuthGuard est global : chaque route est protégée par défaut, sauf

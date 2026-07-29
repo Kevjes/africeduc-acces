@@ -5,6 +5,7 @@ import { PageHeader } from '../../components/PageHeader';
 import { EmptyState } from '../../components/EmptyState';
 import { Brandmark } from '../../components/Brandmark';
 import { BrandMotif } from '../../components/BrandMotif';
+import { PasskeySection } from './PasskeySection';
 
 export function MyBadgePage() {
   const [badge, setBadge] = useState<Badge | null>(null);
@@ -82,6 +83,8 @@ export function MyBadgePage() {
           </dl>
         </div>
       ) : null}
+
+      {!isLoading && badge && <PasskeySection />}
     </div>
   );
 }

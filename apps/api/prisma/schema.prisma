@@ -35,6 +35,11 @@ model User {
   createdAt    DateTime @default(now())
   updatedAt    DateTime @updatedAt
 
+  /// Challenge WebAuthn en attente (register ou login), effacé après vérification.
+  /// Stocké en base plutôt qu'en mémoire pour rester compatible avec un déploiement
+  /// multi-instance sans session serveur partagée.
+  currentChallenge String?
+
   badge         Badge?
   scannedLogs   AccessLog[] @relation("ScannedByUser")
   webauthnCreds WebauthnCredential[]
