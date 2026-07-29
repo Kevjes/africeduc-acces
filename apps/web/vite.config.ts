@@ -12,8 +12,8 @@ export default defineConfig({
         name: "Afric'Éduc Access",
         short_name: 'Access',
         description: "Badge numérique et contrôle d'accès Afric'Éduc",
-        theme_color: '#0f172a',
-        background_color: '#0f172a',
+        theme_color: '#3f5648',
+        background_color: '#faf9f6',
         display: 'standalone',
         start_url: '/',
         icons: [

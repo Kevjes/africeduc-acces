@@ -1,6 +1,8 @@
 import { useEffect, useState } from 'react';
 import { apiClient, extractErrorMessage } from '../../lib/api-client';
 import type { Badge } from '../../lib/types';
+import { PageHeader } from '../../components/PageHeader';
+import { EmptyState } from '../../components/EmptyState';
 
 export function MyBadgePage() {
   const [badge, setBadge] = useState<Badge | null>(null);
@@ -15,31 +17,66 @@ export function MyBadgePage() {
       .finally(() => setIsLoading(false));
   }, []);
 
-  if (isLoading) return <p>Chargement du badge…</p>;
-  if (error) return <p className="error-text">{error}</p>;
-  if (!badge) return null;
-
   return (
-    <section className="badge-card">
-      <h1>Mon badge numérique</h1>
-      <div className={`badge-status badge-status--${badge.status.toLowerCase()}`}>
-        {badge.status === 'ACTIVE' ? 'Actif' : 'Désactivé'}
-      </div>
-      <img src={badge.qrCode} alt="QR code du badge" className="badge-qr" />
-      <dl className="badge-meta">
-        <dt>Titulaire</dt>
-        <dd>{badge.holder.fullName}</dd>
-        <dt>Identifiant</dt>
-        <dd className="badge-id">{badge.id}</dd>
-        <dt>Créé le</dt>
-        <dd>{new Date(badge.createdAt).toLocaleString('fr-FR')}</dd>
-        {badge.expiresAt && (
-          <>
-            <dt>Expire le</dt>
-            <dd>{new Date(badge.expiresAt).toLocaleString('fr-FR')}</dd>
-          </>
-        )}
-      </dl>
-    </section>
+    <div>
+      <PageHeader eyebrow="Espace personnel" title="Mon badge numérique" />
+
+      {isLoading ? (
+        <div className="skeleton-badge" aria-hidden="true" />
+      ) : error ? (
+        <EmptyState tone="danger" title="Badge indisponible" description={error} />
+      ) : badge ? (
+        <div className="badge-layout">
+          <article className={`id-card id-card--${badge.status.toLowerCase()}`}>
+            <div className="id-card-top">
+              <span className="id-card-org">Afric&apos;Éduc</span>
+              <span className={`chip ${badge.status === 'ACTIVE' ? 'chip-success' : 'chip-danger'}`}>
+                {badge.status === 'ACTIVE' ? 'Actif' : 'Désactivé'}
+              </span>
+            </div>
+
+            <div className="id-card-body">
+              <div className="id-card-photo" aria-hidden="true">
+                {badge.holder.fullName
+                  .split(' ')
+                  .map((p) => p[0])
+                  .slice(0, 2)
+                  .join('')
+                  .toUpperCase()}
+              </div>
+              <div className="id-card-identity">
+                <div className="id-card-name">{badge.holder.fullName}</div>
+                <div className="id-card-email">{badge.holder.email}</div>
+              </div>
+            </div>
+
+            <div className="id-card-qr-wrap">
+              <img src={badge.qrCode} alt="QR code du badge" className="id-card-qr" />
+            </div>
+
+            <div className="id-card-footer">
+              <span className="mono id-card-id">{badge.id}</span>
+            </div>
+          </article>
+
+          <dl className="badge-meta-panel">
+            <div className="badge-meta-row">
+              <dt>Créé le</dt>
+              <dd>{new Date(badge.createdAt).toLocaleString('fr-FR', { dateStyle: 'long', timeStyle: 'short' })}</dd>
+            </div>
+            {badge.expiresAt && (
+              <div className="badge-meta-row">
+                <dt>Expire le</dt>
+                <dd>{new Date(badge.expiresAt).toLocaleString('fr-FR', { dateStyle: 'long', timeStyle: 'short' })}</dd>
+              </div>
+            )}
+            <div className="badge-meta-row">
+              <dt>Vérification</dt>
+              <dd>Présentez le QR code ou communiquez l&apos;identifiant à un administrateur.</dd>
+            </div>
+          </dl>
+        </div>
+      ) : null}
+    </div>
   );
 }

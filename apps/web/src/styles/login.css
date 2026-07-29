@@ -1,0 +1,143 @@
+.login-page {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+}
+
+.login-brand {
+  position: relative;
+  /* Panneau de marque volontairement fixe (pas dérivé des tokens de thème) :
+     c'est une zone d'identité, elle ne doit pas s'inverser avec le thème clair/sombre. */
+  background: #2c3f34;
+  color: #f7faf6;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-8);
+  overflow: hidden;
+}
+
+.login-brand-pattern {
+  position: absolute;
+  inset: 0;
+  opacity: 0.5;
+  background-image: radial-gradient(circle at 1px 1px, rgba(247, 250, 246, 0.18) 1.5px, transparent 0);
+  background-size: 28px 28px;
+  mask-image: radial-gradient(ellipse 80% 65% at 30% 30%, black 40%, transparent 85%);
+}
+
+.login-brand-content {
+  position: relative;
+  max-width: 400px;
+}
+
+.login-brand-mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 52px;
+  height: 52px;
+  border-radius: var(--radius-md);
+  background: rgba(247, 250, 246, 0.12);
+  border: 1px solid rgba(247, 250, 246, 0.22);
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1.2rem;
+  margin-bottom: var(--space-6);
+}
+
+.login-brand-title {
+  font-size: clamp(2rem, 3.4vw, 2.75rem);
+  line-height: 1.08;
+  color: #f7faf6;
+  margin-bottom: var(--space-4);
+}
+
+.login-brand-tagline {
+  font-size: var(--text-lg);
+  line-height: 1.6;
+  color: rgba(247, 250, 246, 0.82);
+  margin: 0 0 var(--space-7);
+  max-width: 34ch;
+}
+
+.login-brand-features {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.login-brand-features li {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  font-size: var(--text-sm);
+  color: rgba(247, 250, 246, 0.92);
+}
+
+.login-brand-features svg {
+  flex-shrink: 0;
+  opacity: 0.85;
+}
+
+.login-form-panel {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-6);
+  background: var(--bg);
+}
+
+.login-form {
+  width: 100%;
+  max-width: 360px;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.login-form-title {
+  font-size: var(--text-3xl);
+  margin: var(--space-1) 0 0;
+}
+
+.login-form-subtitle {
+  color: var(--ink-muted);
+  margin: 0 0 var(--space-2);
+  font-size: var(--text-sm);
+}
+
+.login-error {
+  margin: 0;
+  padding: var(--space-3);
+  background: var(--danger-soft);
+  color: var(--danger);
+  border-radius: var(--radius-md);
+  font-size: var(--text-sm);
+  font-weight: 500;
+}
+
+.login-submit {
+  margin-top: var(--space-2);
+  padding-block: 0.75rem;
+  font-size: var(--text-base);
+}
+
+@media (max-width: 860px) {
+  .login-page {
+    grid-template-columns: 1fr;
+  }
+
+  .login-brand {
+    padding: var(--space-6);
+    min-height: 260px;
+  }
+
+  .login-brand-tagline,
+  .login-brand-features {
+    display: none;
+  }
+}

@@ -3,6 +3,8 @@ import { Html5Qrcode } from 'html5-qrcode';
 import { apiClient, extractErrorMessage } from '../../lib/api-client';
 import type { VerificationOutcome } from '../../lib/types';
 import { ResultBadge } from '../../components/ResultBadge';
+import { PageHeader } from '../../components/PageHeader';
+import { IconCamera } from '../../components/icons';
 
 const SCANNER_ELEMENT_ID = 'qr-scanner-viewport';
 
@@ -76,54 +78,62 @@ export function ScannerPage() {
   }
 
   return (
-    <section>
-      <h1>Contrôle d&apos;accès</h1>
-      <p>Scannez le QR code du badge ou saisissez son identifiant manuellement.</p>
+    <div>
+      <PageHeader
+        eyebrow="Administration"
+        title="Contrôle d'accès"
+        description="Scannez le QR code d'un badge ou saisissez son identifiant."
+      />
 
-      <div className="scanner-controls">
-        {isCameraActive ? (
-          <button type="button" onClick={stopCamera}>
-            Arrêter la caméra
-          </button>
-        ) : (
-          <button type="button" onClick={startCamera}>
-            Activer la caméra
-          </button>
-        )}
-      </div>
+      <div className="form-card">
+        <div className="scanner-actions">
+          {isCameraActive ? (
+            <button type="button" className="btn btn-danger-ghost" onClick={stopCamera}>
+              Arrêter la caméra
+            </button>
+          ) : (
+            <button type="button" className="btn btn-primary" onClick={startCamera}>
+              <IconCamera width={16} height={16} /> Activer la caméra
+            </button>
+          )}
+        </div>
 
-      <div id={SCANNER_ELEMENT_ID} className="scanner-viewport" />
+        <div id={SCANNER_ELEMENT_ID} className="scanner-frame" />
 
-      <form className="inline-form" onSubmit={handleManualSubmit}>
-        <div className="form-row">
-          <input
-            type="text"
-            placeholder="Identifiant du badge (UUID) ou contenu du QR"
-            value={manualInput}
-            onChange={(e) => setManualInput(e.target.value)}
-          />
-          <button type="submit" disabled={isVerifying}>
+        <form className="form-row scanner-manual-row" onSubmit={handleManualSubmit}>
+          <div className="field" style={{ flex: 1 }}>
+            <label htmlFor="manual-input">Identifiant ou contenu du QR</label>
+            <input
+              id="manual-input"
+              className="input mono"
+              type="text"
+              placeholder="ex. 1827c5eb-3f3e-427b-b7ca-8960fdf09884"
+              value={manualInput}
+              onChange={(e) => setManualInput(e.target.value)}
+            />
+          </div>
+          <button type="submit" className="btn btn-ghost" disabled={isVerifying}>
             {isVerifying ? 'Vérification…' : 'Vérifier'}
           </button>
-        </div>
-      </form>
+        </form>
+      </div>
 
-      {error && <p className="error-text">{error}</p>}
+      {error && <p className="form-error">{error}</p>}
 
       {outcome && (
-        <div className={`verification-result verification-result--${outcome.result.toLowerCase()}`}>
+        <div className={`result-panel result-panel--${outcome.result.toLowerCase()}`}>
           <ResultBadge result={outcome.result} />
-          <p>{outcome.message}</p>
+          <p className="result-panel-message">{outcome.message}</p>
           {outcome.badge && (
-            <dl className="badge-meta">
-              <dt>Titulaire</dt>
-              <dd>{outcome.badge.holderName}</dd>
-              <dt>Identifiant</dt>
-              <dd className="badge-id">{outcome.badge.id}</dd>
-            </dl>
+            <div className="result-panel-meta">
+              <span>
+                <strong>Titulaire</strong> — {outcome.badge.holderName}
+              </span>
+              <span className="mono">{outcome.badge.id}</span>
+            </div>
           )}
         </div>
       )}
-    </section>
+    </div>
   );
 }
