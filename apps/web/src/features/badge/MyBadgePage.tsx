@@ -4,6 +4,7 @@ import type { Badge } from '../../lib/types';
 import { PageHeader } from '../../components/PageHeader';
 import { EmptyState } from '../../components/EmptyState';
 import { Brandmark } from '../../components/Brandmark';
+import { BrandMotif } from '../../components/BrandMotif';
 
 export function MyBadgePage() {
   const [badge, setBadge] = useState<Badge | null>(null);
@@ -29,6 +30,7 @@ export function MyBadgePage() {
       ) : badge ? (
         <div className="badge-layout">
           <article className={`id-card id-card--${badge.status.toLowerCase()}`}>
+            <BrandMotif className="id-card-motif" />
             <div className="id-card-top">
               <span className="id-card-org">
                 <Brandmark size={16} /> Afric&apos;Éduc

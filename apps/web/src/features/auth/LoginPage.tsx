@@ -4,6 +4,7 @@ import { useAuth } from './auth-context';
 import { extractErrorMessage } from '../../lib/api-client';
 import { IconBadge, IconChevronRight, IconScan, IconUsers } from '../../components/icons';
 import { Brandmark } from '../../components/Brandmark';
+import { BrandMotif } from '../../components/BrandMotif';
 
 export function LoginPage() {
   const { login } = useAuth();
@@ -30,11 +31,9 @@ export function LoginPage() {
   return (
     <div className="login-page">
       <section className="login-brand">
-        <div className="login-brand-pattern" aria-hidden="true" />
+        <BrandMotif className="login-brand-motif" />
         <div className="login-brand-content">
-          <div className="login-brand-mark">
-            <Brandmark size={30} />
-          </div>
+          <Brandmark size={44} className="login-brand-mark" />
           <h1 className="login-brand-title">
             Afric&apos;Éduc
             <br />

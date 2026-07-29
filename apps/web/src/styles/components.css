@@ -24,11 +24,25 @@
 /* ---------- Empty / error state ---------- */
 
 .empty-state {
+  position: relative;
   border: 1px dashed var(--border-strong);
   border-radius: var(--radius-lg);
   padding: var(--space-7) var(--space-5);
   text-align: center;
   background: var(--surface-sunken);
+  overflow: hidden;
+}
+
+.empty-state-motif {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 200px;
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  color: var(--ink);
+  opacity: 0.035;
+  pointer-events: none;
 }
 
 .empty-state--danger {
@@ -37,6 +51,7 @@
 }
 
 .empty-state-title {
+  position: relative;
   font-weight: 600;
   color: var(--ink);
   margin: 0 0 var(--space-1);
@@ -47,6 +62,7 @@
 }
 
 .empty-state-desc {
+  position: relative;
   color: var(--ink-muted);
   font-size: var(--text-sm);
   margin: 0;
@@ -82,7 +98,19 @@
   background: var(--danger);
 }
 
+.id-card-motif {
+  position: absolute;
+  top: -30px;
+  right: -30px;
+  width: 140px;
+  aspect-ratio: 1;
+  color: var(--accent);
+  opacity: 0.06;
+  pointer-events: none;
+}
+
 .id-card-top {
+  position: relative;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -97,10 +125,6 @@
   font-weight: 600;
   font-size: var(--text-sm);
   color: var(--ink);
-}
-
-.id-card-org .brandmark-cutout {
-  fill: var(--surface);
 }
 
 .id-card-body {
@@ -288,19 +312,204 @@
   font-weight: 600;
 }
 
-/* ---------- Scanner viewport ---------- */
+/* ---------- Scanner ---------- */
 
-.scanner-frame {
-  max-width: 380px;
-  border-radius: var(--radius-lg);
-  overflow: hidden;
+.scanner-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 380px) minmax(0, 1fr);
+  gap: var(--space-6);
+  align-items: start;
+}
+
+.scanner-panel {
+  background: var(--surface);
   border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-5);
   box-shadow: var(--shadow-sm);
+}
+
+.scanner-viewport {
+  position: relative;
+  aspect-ratio: 1;
+  width: 100%;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  background: #101210;
+  margin-bottom: var(--space-4);
+}
+
+.scanner-video-mount {
+  position: absolute;
+  inset: 0;
+}
+
+.scanner-video-mount video {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover;
+}
+
+.scanner-video-mount:empty {
+  display: none;
+}
+
+.scanner-placeholder {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  color: rgba(247, 250, 246, 0.5);
+}
+
+.scanner-placeholder p {
+  margin: 0;
+  font-size: var(--text-sm);
+}
+
+.scanner-placeholder--error {
+  color: var(--danger);
+}
+
+/* Repère de visée dessiné par-dessus le flux vidéo — la lib ne fournit que
+   son propre viewfinder générique, donc on le désactive (`qrbox` omis) et
+   on dessine le nôtre pour rester cohérent avec le design system. */
+.scanner-reticle {
+  position: absolute;
+  inset: 12%;
+  pointer-events: none;
+}
+
+.scanner-reticle-corner {
+  position: absolute;
+  width: 28px;
+  height: 28px;
+  border: 3px solid var(--accent-strong);
+  filter: drop-shadow(0 1px 3px rgba(0, 0, 0, 0.4));
+}
+
+.scanner-reticle-corner--tl {
+  top: 0;
+  left: 0;
+  border-right: none;
+  border-bottom: none;
+  border-radius: 6px 0 0 0;
+}
+
+.scanner-reticle-corner--tr {
+  top: 0;
+  right: 0;
+  border-left: none;
+  border-bottom: none;
+  border-radius: 0 6px 0 0;
+}
+
+.scanner-reticle-corner--bl {
+  bottom: 0;
+  left: 0;
+  border-right: none;
+  border-top: none;
+  border-radius: 0 0 0 6px;
+}
+
+.scanner-reticle-corner--br {
+  bottom: 0;
+  right: 0;
+  border-left: none;
+  border-top: none;
+  border-radius: 0 0 6px 0;
+}
+
+.scanner-viewport--scanning .scanner-reticle-corner {
+  border-color: #a9e0bb;
+}
+
+.scanner-scanline {
+  position: absolute;
+  left: 4%;
+  right: 4%;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, #a9e0bb, transparent);
+  box-shadow: 0 0 8px 1px rgba(169, 224, 187, 0.6);
+  animation: scanline-sweep 2.2s ease-in-out infinite;
+}
+
+@keyframes scanline-sweep {
+  0%,
+  100% {
+    top: 6%;
+  }
+  50% {
+    top: 94%;
+  }
+}
+
+.scanner-flash {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(47, 122, 79, 0.88);
+  color: #f7faf6;
+  animation: scanner-flash-in var(--duration-base) var(--ease-out);
+}
+
+@keyframes scanner-flash-in {
+  from {
+    opacity: 0;
+    transform: scale(0.85);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.scanner-status {
+  min-height: 1.4em;
+  font-size: var(--text-sm);
+  color: var(--ink-muted);
+  text-align: center;
+  margin-bottom: var(--space-4);
+}
+
+.scanner-side {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.scanner-manual-card {
+  margin-bottom: 0;
+}
+
+.scanner-hint {
+  border: 1px dashed var(--border-strong);
+  border-radius: var(--radius-lg);
+  padding: var(--space-5);
   background: var(--surface-sunken);
 }
 
-.scanner-frame:empty {
-  display: none;
+.scanner-hint p {
+  margin: 0;
+  color: var(--ink-muted);
+  font-size: var(--text-sm);
+  line-height: 1.6;
+}
+
+@media (max-width: 760px) {
+  .scanner-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .scanner-viewport {
+    max-width: 380px;
+    margin-inline: auto;
+  }
 }
 
 /* ---------- Form card (create user, manual entry) ---------- */
@@ -351,12 +560,8 @@
 }
 
 .scanner-actions {
-  margin-bottom: var(--space-4);
-}
-
-.scanner-manual-row {
-  margin-top: var(--space-4);
-  align-items: flex-end;
+  display: flex;
+  justify-content: center;
 }
 
 /* ---------- Users table row status ---------- */

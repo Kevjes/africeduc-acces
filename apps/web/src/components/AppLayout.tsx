@@ -62,7 +62,7 @@ export function AppLayout() {
       <header className="topbar">
         <div className="sidebar-brand">
           <span className="sidebar-mark" aria-hidden="true">
-            <Brandmark size={22} />
+            <Brandmark size={30} />
           </span>
           <div>
             <div className="sidebar-brand-name">Afric&apos;Éduc</div>
@@ -85,7 +85,7 @@ export function AppLayout() {
       <aside className={`sidebar ${isMenuOpen ? 'sidebar--open' : ''}`}>
         <div className="sidebar-brand sidebar-brand--desktop">
           <span className="sidebar-mark" aria-hidden="true">
-            <Brandmark size={22} />
+            <Brandmark size={30} />
           </span>
           <div>
             <div className="sidebar-brand-name">Afric&apos;Éduc</div>

@@ -17,13 +17,16 @@
   overflow: hidden;
 }
 
-.login-brand-pattern {
+.login-brand-motif {
   position: absolute;
-  inset: 0;
-  opacity: 0.5;
-  background-image: radial-gradient(circle at 1px 1px, rgba(247, 250, 246, 0.18) 1.5px, transparent 0);
-  background-size: 28px 28px;
-  mask-image: radial-gradient(ellipse 80% 65% at 30% 30%, black 40%, transparent 85%);
+  top: 50%;
+  right: -8%;
+  width: 62%;
+  aspect-ratio: 1;
+  transform: translateY(-50%);
+  color: #f7faf6;
+  opacity: 0.06;
+  pointer-events: none;
 }
 
 .login-brand-content {
@@ -32,20 +35,9 @@
 }
 
 .login-brand-mark {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 52px;
-  height: 52px;
-  border-radius: var(--radius-md);
-  background: rgba(247, 250, 246, 0.12);
-  border: 1px solid rgba(247, 250, 246, 0.22);
+  display: block;
   margin-bottom: var(--space-6);
   color: #f7faf6;
-}
-
-.login-brand-mark .brandmark-cutout {
-  fill: #24352b;
 }
 
 .login-brand-title {
