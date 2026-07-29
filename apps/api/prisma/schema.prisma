@@ -1,0 +1,84 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  ADMIN
+  USER
+}
+
+enum BadgeStatus {
+  ACTIVE
+  DISABLED
+}
+
+enum AccessResult {
+  VALID
+  EXPIRED
+  DISABLED
+  UNKNOWN
+  USER_DISABLED
+}
+
+model User {
+  id           String   @id @default(uuid())
+  email        String   @unique
+  passwordHash String
+  fullName     String
+  role         Role     @default(USER)
+  isActive     Boolean  @default(true)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  badge         Badge?
+  scannedLogs   AccessLog[] @relation("ScannedByUser")
+  webauthnCreds WebauthnCredential[]
+
+  @@map("users")
+}
+
+model Badge {
+  id        String      @id @default(uuid())
+  userId    String      @unique
+  user      User        @relation(fields: [userId], references: [id], onDelete: Cascade)
+  status    BadgeStatus @default(ACTIVE)
+  createdAt DateTime    @default(now())
+  expiresAt DateTime?
+
+  accessLogs AccessLog[]
+
+  @@map("badges")
+}
+
+model AccessLog {
+  id              String       @id @default(uuid())
+  badgeId         String?
+  badge           Badge?       @relation(fields: [badgeId], references: [id], onDelete: SetNull)
+  scannedInput    String
+  result          AccessResult
+  scannedByUserId String?
+  scannedByUser   User?        @relation("ScannedByUser", fields: [scannedByUserId], references: [id], onDelete: SetNull)
+  createdAt       DateTime     @default(now())
+
+  @@index([badgeId])
+  @@index([createdAt])
+  @@map("access_logs")
+}
+
+model WebauthnCredential {
+  id           String   @id @default(uuid())
+  userId       String
+  user         User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  credentialId String   @unique
+  publicKey    Bytes
+  counter      BigInt   @default(0)
+  transports   String?
+  createdAt    DateTime @default(now())
+
+  @@map("webauthn_credentials")
+}
