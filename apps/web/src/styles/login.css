@@ -40,10 +40,12 @@
   border-radius: var(--radius-md);
   background: rgba(247, 250, 246, 0.12);
   border: 1px solid rgba(247, 250, 246, 0.22);
-  font-family: var(--font-display);
-  font-weight: 600;
-  font-size: 1.2rem;
   margin-bottom: var(--space-6);
+  color: #f7faf6;
+}
+
+.login-brand-mark .brandmark-cutout {
+  fill: #24352b;
 }
 
 .login-brand-title {

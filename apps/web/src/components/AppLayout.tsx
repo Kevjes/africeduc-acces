@@ -3,6 +3,7 @@ import { NavLink, Outlet, useNavigate } from 'react-router-dom';
 import { useAuth } from '../features/auth/auth-context';
 import { useTheme } from '../lib/use-theme';
 import { IconBadge, IconHistory, IconUsers, IconScan, IconLogout, IconMoon, IconSun } from './icons';
+import { Brandmark } from './Brandmark';
 
 function NavLinks({ role, onNavigate }: { role?: string; onNavigate?: () => void }) {
   return (
@@ -61,7 +62,7 @@ export function AppLayout() {
       <header className="topbar">
         <div className="sidebar-brand">
           <span className="sidebar-mark" aria-hidden="true">
-            AÉ
+            <Brandmark size={22} />
           </span>
           <div>
             <div className="sidebar-brand-name">Afric&apos;Éduc</div>
@@ -84,7 +85,7 @@ export function AppLayout() {
       <aside className={`sidebar ${isMenuOpen ? 'sidebar--open' : ''}`}>
         <div className="sidebar-brand sidebar-brand--desktop">
           <span className="sidebar-mark" aria-hidden="true">
-            AÉ
+            <Brandmark size={22} />
           </span>
           <div>
             <div className="sidebar-brand-name">Afric&apos;Éduc</div>

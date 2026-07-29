@@ -3,6 +3,7 @@ import { apiClient, extractErrorMessage } from '../../lib/api-client';
 import type { Badge } from '../../lib/types';
 import { PageHeader } from '../../components/PageHeader';
 import { EmptyState } from '../../components/EmptyState';
+import { Brandmark } from '../../components/Brandmark';
 
 export function MyBadgePage() {
   const [badge, setBadge] = useState<Badge | null>(null);
@@ -29,7 +30,9 @@ export function MyBadgePage() {
         <div className="badge-layout">
           <article className={`id-card id-card--${badge.status.toLowerCase()}`}>
             <div className="id-card-top">
-              <span className="id-card-org">Afric&apos;Éduc</span>
+              <span className="id-card-org">
+                <Brandmark size={16} /> Afric&apos;Éduc
+              </span>
               <span className={`chip ${badge.status === 'ACTIVE' ? 'chip-success' : 'chip-danger'}`}>
                 {badge.status === 'ACTIVE' ? 'Actif' : 'Désactivé'}
               </span>
